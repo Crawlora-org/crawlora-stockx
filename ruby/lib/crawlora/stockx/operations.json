@@ -1,0 +1,415 @@
+{
+  "platform": "stockx",
+  "operationCount": 5,
+  "operationIds": [
+    "stockx-brands",
+    "stockx-categories",
+    "stockx-product",
+    "stockx-releases",
+    "stockx-search"
+  ],
+  "methods": {
+    "brands": "stockx-brands",
+    "categories": "stockx-categories",
+    "product": "stockx-product",
+    "releases": "stockx-releases",
+    "search": "stockx-search"
+  },
+  "operations": {
+    "stockx-brands": {
+      "id": "stockx-brands",
+      "method": "GET",
+      "path": "/stockx/brands",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "stockx-categories": {
+      "id": "stockx-categories",
+      "method": "GET",
+      "path": "/stockx/categories",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "stockx-product": {
+      "id": "stockx-product",
+      "method": "GET",
+      "path": "/stockx/product/{slug}",
+      "pathParams": [
+        "slug"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "StockX product URL slug (the urlKey), the path segment of a https://stockx.com/{slug} product page",
+          "in": "path",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "air-jordan-5-retro-black-university-blue-2026"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "stockx-releases": {
+      "id": "stockx-releases",
+      "method": "GET",
+      "path": "/stockx/releases",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "from",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Only include releases on or after this date (YYYY-MM-DD, UTC). Defaults to today",
+          "in": "query",
+          "name": "from",
+          "type": "string",
+          "x-example": "2026-08-04"
+        },
+        {
+          "description": "1-indexed result page, defaults to 1",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "description": "Results per page, defaults to 20, maximum 100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 20
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "stockx-search": {
+      "id": "stockx-search",
+      "method": "GET",
+      "path": "/stockx/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "category",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "sneakers",
+            "shoes",
+            "apparel",
+            "accessories",
+            "collectibles",
+            "trading-cards",
+            "electronics"
+          ]
+        },
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "gender",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "men",
+            "women",
+            "kids",
+            "unisex"
+          ]
+        },
+        {
+          "name": "brand",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "model",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "color",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "white",
+            "black",
+            "multi",
+            "blue",
+            "grey",
+            "pink",
+            "red",
+            "brown",
+            "yellow",
+            "green",
+            "purple",
+            "orange"
+          ]
+        },
+        {
+          "name": "shoe_height",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "low",
+            "mid",
+            "high"
+          ]
+        },
+        {
+          "name": "activity",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "basketball",
+            "football",
+            "golf",
+            "hiking",
+            "running",
+            "skateboarding",
+            "soccer"
+          ]
+        },
+        {
+          "name": "available_now",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "xpress_ship",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "below_retail",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "featured",
+            "most-active"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "StockX top-level category",
+          "enum": [
+            "sneakers",
+            "shoes",
+            "apparel",
+            "accessories",
+            "collectibles",
+            "trading-cards",
+            "electronics"
+          ],
+          "in": "query",
+          "name": "category",
+          "required": true,
+          "type": "string",
+          "x-example": "sneakers"
+        },
+        {
+          "description": "Free-text keyword search within the category, e.g. a model name or colorway",
+          "in": "query",
+          "name": "query",
+          "type": "string",
+          "x-example": "jordan 5"
+        },
+        {
+          "description": "Filter by gender, comma-separated for multiple values",
+          "enum": [
+            "men",
+            "women",
+            "kids",
+            "unisex"
+          ],
+          "in": "query",
+          "name": "gender",
+          "type": "string",
+          "x-example": "men"
+        },
+        {
+          "description": "Filter by one or more brand slugs, comma-separated, e.g. jordan,nike",
+          "in": "query",
+          "name": "brand",
+          "type": "string",
+          "x-example": "jordan,nike"
+        },
+        {
+          "description": "Filter by a single model slug, e.g. air-force-1. Requires exactly one value in brand",
+          "in": "query",
+          "name": "model",
+          "type": "string",
+          "x-example": "air-force-1"
+        },
+        {
+          "description": "Filter by color, comma-separated for multiple values",
+          "enum": [
+            "white",
+            "black",
+            "multi",
+            "blue",
+            "grey",
+            "pink",
+            "red",
+            "brown",
+            "yellow",
+            "green",
+            "purple",
+            "orange"
+          ],
+          "in": "query",
+          "name": "color",
+          "type": "string",
+          "x-example": "black"
+        },
+        {
+          "description": "Filter by shoe height, comma-separated for multiple values",
+          "enum": [
+            "low",
+            "mid",
+            "high"
+          ],
+          "in": "query",
+          "name": "shoe_height",
+          "type": "string",
+          "x-example": "low"
+        },
+        {
+          "description": "Filter by activity, comma-separated for multiple values",
+          "enum": [
+            "basketball",
+            "football",
+            "golf",
+            "hiking",
+            "running",
+            "skateboarding",
+            "soccer"
+          ],
+          "in": "query",
+          "name": "activity",
+          "type": "string",
+          "x-example": "basketball"
+        },
+        {
+          "description": "Only include products with at least one active ask",
+          "in": "query",
+          "name": "available_now",
+          "type": "boolean",
+          "x-example": false
+        },
+        {
+          "description": "Only include products with StockX Xpress Ship availability",
+          "in": "query",
+          "name": "xpress_ship",
+          "type": "boolean",
+          "x-example": false
+        },
+        {
+          "description": "Only include products currently trading below original retail price",
+          "in": "query",
+          "name": "below_retail",
+          "type": "boolean",
+          "x-example": false
+        },
+        {
+          "description": "Result sort order, defaults to featured",
+          "enum": [
+            "featured",
+            "most-active"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string",
+          "x-example": "featured"
+        },
+        {
+          "description": "1-indexed result page, defaults to 1",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "description": "Results per page, defaults to 20, maximum 100",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 20
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}

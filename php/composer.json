@@ -1,0 +1,45 @@
+{
+  "name": "crawlora/stockx",
+  "description": "PHP client for Crawlora's hosted StockX API. Access product search, details, brands, categories, and releases.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "stockx",
+    "stockx-api",
+    "stockx-scraper",
+    "stockx-data",
+    "stockx-product-search",
+    "stockx-details",
+    "stockx-brands",
+    "stockx-categories",
+    "stockx-releases"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Stockx\\": "src/Crawlora/Stockx/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Stockx\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "php tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=stockx-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-stockx",
+    "docs": "https://github.com/Crawlora-org/crawlora-stockx/blob/main/php/README.md"
+  }
+}
